@@ -17,6 +17,14 @@ declare global {
                         table: 'sys_scope_privilege'
                         id: '0e57d82bc316f210ccf9f1d4e401310f'
                     }
+                    '11674f47c33e7610ccf9f1d4e40131ba': {
+                        table: 'sys_security_acl'
+                        id: '11674f47c33e7610ccf9f1d4e40131ba'
+                    }
+                    '19674f47c33e7610ccf9f1d4e40131ea': {
+                        table: 'sys_security_acl'
+                        id: '19674f47c33e7610ccf9f1d4e40131ea'
+                    }
                     '20b6d87bc3123210ccf9f1d4e4013148': {
                         table: 'sys_scope_privilege'
                         id: '20b6d87bc3123210ccf9f1d4e4013148'
@@ -30,6 +38,10 @@ declare global {
                         table: 'sys_script_include'
                         id: '2ed93fd7c312f210ccf9f1d4e4013102'
                     }
+                    '34670bc3c3fa7610ccf9f1d4e4013192': {
+                        table: 'sys_ui_section'
+                        id: '34670bc3c3fa7610ccf9f1d4e4013192'
+                    }
                     '39882833c3d23210ccf9f1d4e4013120': {
                         table: 'sys_properties'
                         id: '39882833c3d23210ccf9f1d4e4013120'
@@ -41,6 +53,10 @@ declare global {
                     '44bda75fc39eb210ccf9f1d4e40131a8': {
                         table: 'sys_script_include'
                         id: '44bda75fc39eb210ccf9f1d4e40131a8'
+                    }
+                    '49674f47c33e7610ccf9f1d4e4013145': {
+                        table: 'sys_security_acl'
+                        id: '49674f47c33e7610ccf9f1d4e4013145'
                     }
                     '4a57982bc316f210ccf9f1d4e40131f2': {
                         table: 'sys_scope_privilege'
@@ -84,6 +100,10 @@ declare global {
                         id: '63f3e0303b624fd3b98542677974b7a2'
                         deleted: true
                     }
+                    c1364343c33e7610ccf9f1d4e4013180: {
+                        table: 'sys_scope_privilege'
+                        id: 'c1364343c33e7610ccf9f1d4e4013180'
+                    }
                     cc7e1ce7c356f210ccf9f1d4e40131c1: {
                         table: 'sys_scope_privilege'
                         id: 'cc7e1ce7c356f210ccf9f1d4e40131c1'
@@ -92,6 +112,14 @@ declare global {
                         table: 'sys_script_client'
                         id: '24076b9c07e849bba5b93986406485a6'
                         deleted: true
+                    }
+                    d9674f47c33e7610ccf9f1d4e40131de: {
+                        table: 'sys_security_acl'
+                        id: 'd9674f47c33e7610ccf9f1d4e40131de'
+                    }
+                    da88470bc33e7610ccf9f1d4e40131e6: {
+                        table: 'sys_script_include'
+                        id: 'da88470bc33e7610ccf9f1d4e40131e6'
                     }
                     e51b3b9bc312f210ccf9f1d4e4013127: {
                         table: 'sys_security_acl'
@@ -131,6 +159,14 @@ declare global {
                     }
                 }
                 composite: [
+                    {
+                        table: 'sys_dictionary'
+                        id: '0c33b92d4a574ec5b257c9a0010df853'
+                        key: {
+                            name: 'x_984628_platform_attachment_log'
+                            element: 'NULL'
+                        }
+                    },
                     {
                         table: 'sys_dictionary'
                         id: '1763496f669749289ec24d025345d541'
@@ -180,6 +216,48 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_dictionary'
+                        id: '4910bd5d5e6847aabf93f82b413f690d'
+                        deleted: true
+                        key: {
+                            name: 'x_984628_platform_api_log'
+                            element: 'record'
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: '55674f47c33e7610ccf9f1d4e40131b1'
+                        key: {
+                            sys_security_acl: '49674f47c33e7610ccf9f1d4e4013145'
+                            sys_user_role: {
+                                id: '2831a114c611228501d4ea6c309d626d'
+                                key: {
+                                    name: 'admin'
+                                }
+                            }
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: '55674f47c33e7610ccf9f1d4e40131d8'
+                        key: {
+                            sys_security_acl: '11674f47c33e7610ccf9f1d4e40131ba'
+                            sys_user_role: {
+                                id: '2831a114c611228501d4ea6c309d626d'
+                                key: {
+                                    name: 'admin'
+                                }
+                            }
+                        }
+                    },
+                    {
+                        table: 'sys_db_object'
+                        id: '5b00970920d64dedbce775cf571cacde'
+                        key: {
+                            name: 'x_984628_platform_attachment_log'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '5d5a355ba6e9412886c0e3efcfbafbe7'
                         deleted: true
@@ -195,6 +273,16 @@ declare global {
                         key: {
                             name: 'x_984628_platform_api_log'
                             element: 'name'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '6304ff9b2f224d69a20e7b931312d8b6'
+                        deleted: true
+                        key: {
+                            name: 'x_984628_platform_api_log'
+                            element: 'record'
                             language: 'en'
                         }
                     },
@@ -280,11 +368,37 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_security_acl_role'
+                        id: '91674f47c33e7610ccf9f1d4e40131e4'
+                        key: {
+                            sys_security_acl: 'd9674f47c33e7610ccf9f1d4e40131de'
+                            sys_user_role: {
+                                id: '2831a114c611228501d4ea6c309d626d'
+                                key: {
+                                    name: 'admin'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_index'
                         id: '94f83f1fe34e4dd19579b80d9da51feb'
                         key: {
                             logical_table_name: 'x_984628_platform_api_log'
                             col_name_string: 'target_record'
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: '95674f47c33e7610ccf9f1d4e40131fc'
+                        key: {
+                            sys_security_acl: '19674f47c33e7610ccf9f1d4e40131ea'
+                            sys_user_role: {
+                                id: '2831a114c611228501d4ea6c309d626d'
+                                key: {
+                                    name: 'admin'
+                                }
+                            }
                         }
                     },
                     {
@@ -307,6 +421,13 @@ declare global {
                             name: 'x_984628_platform_api_log'
                             element: 'response'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'ua_table_licensing_config'
+                        id: 'bd2f0eb46d4b4461b5f21687c63c1cc4'
+                        key: {
+                            name: 'x_984628_platform_attachment_log'
                         }
                     },
                     {
@@ -345,6 +466,15 @@ declare global {
                     },
                     {
                         table: 'sys_documentation'
+                        id: 'd1a12285d52e4429b36b86820209837d'
+                        key: {
+                            name: 'x_984628_platform_api_log'
+                            element: 'target_number'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
                         id: 'd2de1456e3714b0da43eedce87a21622'
                         key: {
                             name: 'x_984628_platform_api_log'
@@ -358,6 +488,23 @@ declare global {
                         key: {
                             name: 'x_984628_platform_api_log'
                             element: 'name'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: 'dc670f47c33e7610ccf9f1d4e401317c'
+                        key: {
+                            name: 'x_984628_platform_attachment_log'
+                            element: 'NULL'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: 'de67b4f023af485bb7ea49baa34b8de8'
+                        key: {
+                            name: 'x_984628_platform_api_log'
+                            element: 'target_number'
                         }
                     },
                     {

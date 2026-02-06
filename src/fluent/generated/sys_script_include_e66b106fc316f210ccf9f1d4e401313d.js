@@ -1,11 +1,12 @@
 class GlideImporter {
 
     createImportSet(tableName) {
-        let importSet = new GlideRecord('sys_import_set');
+        const importSet = new GlideRecord('sys_import_set');
+
         importSet.short_description = 'Import set from scripted rest api';
         importSet.table_name = tableName;
 
-        let importSetId = importSet.insert();
+        const importSetId = importSet.insert();
 
         return {
             'instance': importSet,
@@ -14,14 +15,20 @@ class GlideImporter {
     }
 
     populateData(tableName, importSetId, requestBody) {
-        var record = new GlideRecord(tableName);
+        const record = new GlideRecord(tableName);
+
         record.sys_import_set = importSetId;
 
-        for (let property in requestBody) {
-            let value = requestBody[property];
-            record[property] = value;
+        for (const property in requestBody) {
 
-            gs.debug('[GlideImporter][populateData] property ==> ' + property + '=' + value);
+            if (Object.hasOwn(requestBody, property)) {
+
+                const value = requestBody[property];
+
+                record[property] = value;
+
+                gs.debug('[GlideImporter][populateData] property ==> ' + property + '=' + value);
+            }
         }
 
         record.insert();
@@ -29,14 +36,17 @@ class GlideImporter {
 
     transform(importSet) {
 
-        var transformer = new GlideImportSetTransformer();
+        const transformer = new GlideImportSetTransformer();
+
         transformer.transformAllMaps(importSet.instance);
 
         return this._fetchRowError(importSet.instanceId);
     }
 
     _fetchRowError(importSetId) {
-        var rowError = {
+        const LIMIT = 1;
+
+        const rowError = {
             error: false,
             record: '',
             error_code: '',
@@ -45,12 +55,14 @@ class GlideImporter {
             target_table: ''
         };
 
-        var query = '';
+        let query = '';
+
         query = query.concat('run_history.set.sys_id=', importSetId);
 
-        var record = new GlideRecord('sys_import_set_row_error');
+        const record = new GlideRecord('sys_import_set_row_error');
+
         record.addEncodedQuery(query);
-        record.setLimit(1);
+        record.setLimit(LIMIT);
         record.query();
 
         if (record.next()) {
@@ -65,22 +77,42 @@ class GlideImporter {
     }
 
     fetchTargetRecord(importSetId, tableName) {
-        var targetRecord = {};
+        const LIMIT = 1;
+        const targetRecord = {};
 
-        var query = '';
+        let query = '';
+
         query = query.concat('sys_import_set=', importSetId);
 
         var record = new GlideRecord(tableName);
+
         record.addEncodedQuery(query);
-        record.setLimit(1);
+        record.setLimit(LIMIT);
         record.query();
 
         if (record.next()) {
-            targetRecord.sys_id = record.getValue('sys_target_sys_id');
-            targetRecord.table = record.getValue('sys_target_table');
+
+			const recordSysId = record.getValue('sys_target_sys_id');
+			const recordTable = record.getValue('sys_target_table');
+			const target = this._getRecord(recordSysId, recordTable);
+
+            targetRecord.targetNumber = target.getValue('number');
+            targetRecord.targetRecord = recordSysId;
+            targetRecord.targetTable = recordTable;
         }
 
         return targetRecord;
     }
 
-}
+    _getRecord(targetRecord, targetTable) {
+        let record = null;
+        const gr = new GlideRecord(targetTable);
+
+        if (gr.get(targetRecord)) {
+                record = gr;
+            }
+
+            return record;
+        }
+
+    }

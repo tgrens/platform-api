@@ -66,6 +66,10 @@ export const x_984628_platform_api_log = Table({
             label: 'Target table',
             readOnly: false,
         }),
+        target_number: StringColumn({
+            label: 'Record',
+            readOnly: true,
+        }),
     },
     index: [
         {
