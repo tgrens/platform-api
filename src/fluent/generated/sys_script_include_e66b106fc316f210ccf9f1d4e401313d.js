@@ -96,6 +96,7 @@ class GlideImporter {
 			const recordTable = record.getValue('sys_target_table');
 			const target = this._getRecord(recordSysId, recordTable);
 
+			targetRecord.record = record;
             targetRecord.targetNumber = target.getValue('number');
             targetRecord.targetRecord = recordSysId;
             targetRecord.targetTable = recordTable;
